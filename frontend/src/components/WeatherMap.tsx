@@ -1,34 +1,21 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { divIcon, latLngBounds, type Map as LeafletMap } from "leaflet";
-import {
-  MapContainer,
-  Marker,
-  TileLayer,
-  Tooltip,
-  useMap,
-} from "react-leaflet";
-import { logInteraction } from "../api";
-import { useStore } from "../state/store";
-import type { Location } from "../types";
-import { CloseIcon, ExpandIcon, MapIcon } from "./icons";
-import { formatTemperature } from "./format";
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { divIcon, latLngBounds, type Map as LeafletMap } from 'leaflet';
+import { MapContainer, Marker, TileLayer, Tooltip, useMap } from 'react-leaflet';
+import { logInteraction } from '../api';
+import { useStore } from '../state/store';
+import type { Location } from '../types';
+import { CloseIcon, ExpandIcon, MapIcon } from './icons';
+import { formatTemperature } from './format';
 
 const SINGAPORE_CENTER: [number, number] = [1.3521, 103.8198];
 
 function getLocationName(location: Location): string {
   return (
-    location.weather.area ||
-    `${location.latitude.toFixed(3)}, ${location.longitude.toFixed(3)}`
+    location.weather.area || `${location.latitude.toFixed(3)}, ${location.longitude.toFixed(3)}`
   );
 }
 
-function MapViewport({
-  locations,
-  expanded,
-}: {
-  locations: Location[];
-  expanded: boolean;
-}) {
+function MapViewport({ locations, expanded }: { locations: Location[]; expanded: boolean }) {
   const map = useMap();
 
   useEffect(() => {
@@ -41,13 +28,9 @@ function MapViewport({
       }
 
       if (locations.length === 1) {
-        map.setView(
-          [locations[0].latitude, locations[0].longitude],
-          expanded ? 14 : 13,
-          {
-            animate: false,
-          },
-        );
+        map.setView([locations[0].latitude, locations[0].longitude], expanded ? 14 : 13, {
+          animate: false,
+        });
         return;
       }
 
@@ -68,8 +51,8 @@ function MapViewport({
 
 function PinIcon(selected: boolean) {
   return divIcon({
-    className: "weather-map-pin-shell",
-    html: `<span class="weather-map-pin${selected ? " weather-map-pin--selected" : ""}"><span></span></span>`,
+    className: 'weather-map-pin-shell',
+    html: `<span class="weather-map-pin${selected ? ' weather-map-pin--selected' : ''}"><span></span></span>`,
     iconSize: [30, 38],
     iconAnchor: [15, 35],
     tooltipAnchor: [0, -34],
@@ -84,21 +67,9 @@ interface MapCanvasProps {
   onReady?: (map: LeafletMap) => void;
 }
 
-function MapCanvas({
-  locations,
-  selectedId,
-  expanded,
-  onSelect,
-  onReady,
-}: MapCanvasProps) {
+function MapCanvas({ locations, selectedId, expanded, onSelect, onReady }: MapCanvasProps) {
   const icons = useMemo(
-    () =>
-      new Map(
-        locations.map((location) => [
-          location.id,
-          PinIcon(location.id === selectedId),
-        ]),
-      ),
+    () => new Map(locations.map((location) => [location.id, PinIcon(location.id === selectedId)])),
     [locations, selectedId],
   );
 
@@ -122,8 +93,7 @@ function MapCanvas({
       {locations.map((location) => {
         const area = getLocationName(location);
         const temperature = formatTemperature(location.weather.temperature_c);
-        const condition =
-          location.weather.condition?.trim() || "Weather unavailable";
+        const condition = location.weather.condition?.trim() || 'Weather unavailable';
 
         return (
           <Marker
@@ -139,13 +109,11 @@ function MapCanvas({
               direction="top"
               offset={[0, -5]}
               opacity={1}
-              className={`weather-map-label${location.id === selectedId ? " weather-map-label--selected" : ""}`}
+              className={`weather-map-label${location.id === selectedId ? ' weather-map-label--selected' : ''}`}
             >
               <span className="weather-map-label__temp">{temperature}</span>
               <span className="weather-map-label__condition">{condition}</span>
-              {expanded && (
-                <span className="weather-map-label__area">{area}</span>
-              )}
+              {expanded && <span className="weather-map-label__area">{area}</span>}
             </Tooltip>
           </Marker>
         );
@@ -162,28 +130,28 @@ export function WeatherMap() {
   useEffect(() => {
     if (!expanded) return;
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setExpanded(false);
+      if (event.key === 'Escape') setExpanded(false);
     };
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener('keydown', onKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [expanded]);
 
   const openMap = () => {
     setExpanded(true);
-    logInteraction("weather_map_expanded", { locationCount: locations.length });
+    logInteraction('weather_map_expanded', { locationCount: locations.length });
   };
 
   const selectLocation = (id: number) => {
     select(id);
-    logInteraction("weather_map_pin_selected", { locationId: id, expanded });
+    logInteraction('weather_map_pin_selected', { locationId: id, expanded });
   };
 
   return (
@@ -213,8 +181,7 @@ export function WeatherMap() {
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex items-end justify-between bg-gradient-to-t from-slate-950/60 via-slate-900/10 to-transparent px-4 pb-3 pt-12">
             <span className="text-xs font-medium text-white/85">
-              {locations.length} saved{" "}
-              {locations.length === 1 ? "location" : "locations"}
+              {locations.length} saved {locations.length === 1 ? 'location' : 'locations'}
             </span>
             <span className="rounded-full bg-slate-950/55 px-2.5 py-1 text-[11px] font-medium text-white/85 backdrop-blur-md">
               Tap to explore
@@ -243,8 +210,7 @@ export function WeatherMap() {
                 <span>Weather Map</span>
               </div>
               <p className="mt-1 text-sm text-white/90">
-                {locations.length} saved{" "}
-                {locations.length === 1 ? "location" : "locations"}
+                {locations.length} saved {locations.length === 1 ? 'location' : 'locations'}
               </p>
             </div>
             <button

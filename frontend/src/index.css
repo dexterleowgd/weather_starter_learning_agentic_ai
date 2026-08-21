@@ -11,16 +11,8 @@ body,
 body {
   @apply text-white antialiased;
   background:
-    radial-gradient(
-      120% 80% at 70% 0%,
-      rgba(255, 255, 255, 0.18) 0%,
-      transparent 55%
-    ),
-    radial-gradient(
-      90% 70% at 10% 100%,
-      rgba(80, 110, 150, 0.55) 0%,
-      transparent 60%
-    ),
+    radial-gradient(120% 80% at 70% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 55%),
+    radial-gradient(90% 70% at 10% 100%, rgba(80, 110, 150, 0.55) 0%, transparent 60%),
     linear-gradient(170deg, #6f8aa8 0%, #5a7591 35%, #4a627c 65%, #3c5066 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
@@ -72,8 +64,7 @@ html[data-theme='station'] {
   color-scheme: light;
   --theme-background:
     linear-gradient(rgba(34, 55, 65, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 55, 65, 0.035) 1px, transparent 1px),
-    #e8eceb;
+    linear-gradient(90deg, rgba(34, 55, 65, 0.035) 1px, transparent 1px), #e8eceb;
   --theme-text: #162a33;
   --theme-muted: rgba(22, 42, 51, 0.72);
   --theme-faint: rgba(22, 42, 51, 0.5);
@@ -109,7 +100,14 @@ html[data-theme='noir'] {
 html[data-theme='radar'] {
   color-scheme: dark;
   --theme-background:
-    radial-gradient(circle at 78% 18%, transparent 0 5.5rem, rgba(135, 255, 176, 0.07) 5.55rem 5.65rem, transparent 5.7rem 9rem, rgba(135, 255, 176, 0.045) 9.05rem 9.15rem, transparent 9.2rem),
+    radial-gradient(
+      circle at 78% 18%,
+      transparent 0 5.5rem,
+      rgba(135, 255, 176, 0.07) 5.55rem 5.65rem,
+      transparent 5.7rem 9rem,
+      rgba(135, 255, 176, 0.045) 9.05rem 9.15rem,
+      transparent 9.2rem
+    ),
     linear-gradient(rgba(125, 241, 164, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(125, 241, 164, 0.035) 1px, transparent 1px),
     radial-gradient(90% 80% at 80% 0%, rgba(22, 121, 72, 0.25) 0%, transparent 60%),
@@ -124,7 +122,8 @@ html[data-theme='radar'] {
   --theme-border-strong: rgba(143, 255, 181, 0.4);
   --theme-sidebar: rgba(2, 14, 10, 0.62);
   --theme-accent: #88f7ad;
-  --theme-map-filter: grayscale(0.85) sepia(0.25) hue-rotate(84deg) saturate(1.65) brightness(0.62) contrast(1.28);
+  --theme-map-filter: grayscale(0.85) sepia(0.25) hue-rotate(84deg) saturate(1.65) brightness(0.62)
+    contrast(1.28);
 }
 
 html[data-theme]:not([data-theme='apple']) body {
@@ -170,7 +169,11 @@ html[data-theme]:not([data-theme='apple']) .weather-app [class~='bg-white/20'] {
 html[data-theme]:not([data-theme='apple']) .weather-app [class~='border-white/5'],
 html[data-theme]:not([data-theme='apple']) .weather-app [class~='border-white/10'],
 html[data-theme]:not([data-theme='apple']) .weather-app [class~='border-white/15'],
-html[data-theme]:not([data-theme='apple']) .weather-app [class~='divide-white/5'] > :not([hidden]) ~ :not([hidden]) {
+html[data-theme]:not([data-theme='apple'])
+  .weather-app
+  [class~='divide-white/5']
+  > :not([hidden])
+  ~ :not([hidden]) {
   border-color: var(--theme-border);
 }
 
@@ -268,12 +271,16 @@ html[data-theme='radar'] .weather-map-pin {
   border-color: #dfffea;
   border-radius: 50% 50% 50% 0;
   background: #3bcf71;
-  box-shadow: 0 0 0 4px rgba(85, 255, 145, 0.12), 0 0 18px rgba(85, 255, 145, 0.48);
+  box-shadow:
+    0 0 0 4px rgba(85, 255, 145, 0.12),
+    0 0 18px rgba(85, 255, 145, 0.48);
 }
 
 html[data-theme='radar'] .weather-map-pin--selected {
   background: #8bffb3;
-  box-shadow: 0 0 0 6px rgba(85, 255, 145, 0.2), 0 0 24px rgba(85, 255, 145, 0.65);
+  box-shadow:
+    0 0 0 6px rgba(85, 255, 145, 0.2),
+    0 0 24px rgba(85, 255, 145, 0.65);
 }
 
 html[data-theme='radar'] .leaflet-tooltip.weather-map-label {
