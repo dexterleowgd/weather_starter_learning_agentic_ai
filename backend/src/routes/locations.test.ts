@@ -67,11 +67,62 @@ describe('locations API', () => {
         condition: 'Cloudy',
         area: 'Bishan',
         temperature_c: 29,
+        psi_twenty_four_hourly: 42,
+        pm25_one_hourly: 9,
+        air_quality_region: 'central',
+        forecast_low_c: 25,
+        forecast_high_c: 32,
+        forecast_periods: [{ label: 'Now', forecast: 'Cloudy' }],
+        daily_forecast: [
+          {
+            date: '2026-05-04',
+            forecast: 'Cloudy',
+            temperature_low_c: 25,
+            temperature_high_c: 32,
+          },
+        ],
       },
     });
 
     const listResponse = await request(app).get('/api/locations').expect(200);
     expect(listResponse.body.locations).toHaveLength(1);
     expect(listResponse.body.locations[0].weather.condition).toBe('Cloudy');
+    expect(listResponse.body.locations[0].weather).toMatchObject({
+      psi_twenty_four_hourly: 42,
+      pm25_one_hourly: 9,
+      air_quality_region: 'central',
+      forecast_low_c: 25,
+      forecast_high_c: 32,
+      forecast_periods: [{ label: 'Now', forecast: 'Cloudy' }],
+      daily_forecast: [
+        {
+          date: '2026-05-04',
+          forecast: 'Cloudy',
+          temperature_low_c: 25,
+          temperature_high_c: 32,
+        },
+      ],
+    });
+  });
+
+  it('deletes a saved location', async () => {
+    const created = await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.36, longitude: 103.86 })
+      .expect(201);
+
+    await request(app).delete(`/api/locations/${created.body.id}`).expect(204);
+    await request(app).get(`/api/locations/${created.body.id}`).expect(404);
+
+    const listResponse = await request(app).get('/api/locations').expect(200);
+    expect(listResponse.body.locations).not.toContainEqual(
+      expect.objectContaining({ id: created.body.id }),
+    );
+  });
+
+  it('returns 404 when deleting a location that does not exist', async () => {
+    await request(app).delete('/api/locations/999999').expect(404, {
+      detail: 'Location not found',
+    });
   });
 });

@@ -11,20 +11,300 @@ body,
 body {
   @apply text-white antialiased;
   background:
-    radial-gradient(120% 80% at 70% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 55%),
-    radial-gradient(90% 70% at 10% 100%, rgba(80, 110, 150, 0.55) 0%, transparent 60%),
+    radial-gradient(
+      120% 80% at 70% 0%,
+      rgba(255, 255, 255, 0.18) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 70% at 10% 100%,
+      rgba(80, 110, 150, 0.55) 0%,
+      transparent 60%
+    ),
     linear-gradient(170deg, #6f8aa8 0%, #5a7591 35%, #4a627c 65%, #3c5066 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
 
+html[data-theme='apple'] {
+  color-scheme: dark;
+}
+
+html[data-theme='tropical'] {
+  color-scheme: dark;
+  --theme-background:
+    radial-gradient(100% 90% at 80% 0%, rgba(137, 255, 226, 0.2) 0%, transparent 55%),
+    radial-gradient(80% 70% at 0% 100%, rgba(18, 125, 135, 0.55) 0%, transparent 62%),
+    linear-gradient(155deg, #3f8092 0%, #236775 42%, #174c5b 100%);
+  --theme-text: #f6fffd;
+  --theme-muted: rgba(235, 255, 250, 0.7);
+  --theme-faint: rgba(226, 255, 249, 0.54);
+  --theme-surface: rgba(221, 255, 248, 0.1);
+  --theme-surface-hover: rgba(221, 255, 248, 0.16);
+  --theme-surface-selected: rgba(221, 255, 248, 0.22);
+  --theme-border: rgba(226, 255, 249, 0.18);
+  --theme-border-strong: rgba(226, 255, 249, 0.34);
+  --theme-sidebar: rgba(4, 39, 47, 0.28);
+  --theme-accent: #91f0d7;
+  --theme-map-filter: saturate(0.85) contrast(0.92) brightness(0.93) hue-rotate(128deg);
+}
+
+html[data-theme='sunrise'] {
+  color-scheme: light;
+  --theme-background:
+    radial-gradient(90% 75% at 85% 0%, rgba(255, 176, 135, 0.34) 0%, transparent 58%),
+    radial-gradient(75% 70% at 0% 100%, rgba(133, 194, 216, 0.3) 0%, transparent 62%),
+    linear-gradient(150deg, #fff5e9 0%, #f7dfcf 50%, #d8eaf0 100%);
+  --theme-text: #263744;
+  --theme-muted: rgba(38, 55, 68, 0.72);
+  --theme-faint: rgba(38, 55, 68, 0.52);
+  --theme-surface: rgba(255, 252, 247, 0.64);
+  --theme-surface-hover: rgba(255, 252, 247, 0.84);
+  --theme-surface-selected: rgba(255, 247, 239, 0.92);
+  --theme-border: rgba(104, 78, 64, 0.14);
+  --theme-border-strong: rgba(104, 78, 64, 0.28);
+  --theme-sidebar: rgba(255, 250, 244, 0.5);
+  --theme-accent: #ce654b;
+  --theme-map-filter: saturate(0.66) contrast(0.9) brightness(1.02) sepia(0.12);
+}
+
+html[data-theme='station'] {
+  color-scheme: light;
+  --theme-background:
+    linear-gradient(rgba(34, 55, 65, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 55, 65, 0.035) 1px, transparent 1px),
+    #e8eceb;
+  --theme-text: #162a33;
+  --theme-muted: rgba(22, 42, 51, 0.72);
+  --theme-faint: rgba(22, 42, 51, 0.5);
+  --theme-surface: rgba(248, 250, 249, 0.82);
+  --theme-surface-hover: #ffffff;
+  --theme-surface-selected: #ffffff;
+  --theme-border: rgba(22, 42, 51, 0.2);
+  --theme-border-strong: rgba(22, 42, 51, 0.5);
+  --theme-sidebar: rgba(220, 226, 224, 0.92);
+  --theme-accent: #df5b32;
+  --theme-map-filter: grayscale(0.35) contrast(1.05) brightness(0.96);
+  background-size: 24px 24px;
+}
+
+html[data-theme='noir'] {
+  color-scheme: dark;
+  --theme-background:
+    radial-gradient(85% 65% at 75% 0%, rgba(0, 194, 213, 0.13) 0%, transparent 60%),
+    linear-gradient(155deg, #151c22 0%, #0a1117 55%, #05090d 100%);
+  --theme-text: #eefcff;
+  --theme-muted: rgba(210, 240, 245, 0.7);
+  --theme-faint: rgba(195, 228, 235, 0.48);
+  --theme-surface: rgba(111, 197, 213, 0.055);
+  --theme-surface-hover: rgba(111, 197, 213, 0.11);
+  --theme-surface-selected: rgba(48, 192, 216, 0.15);
+  --theme-border: rgba(108, 211, 229, 0.14);
+  --theme-border-strong: rgba(108, 211, 229, 0.36);
+  --theme-sidebar: rgba(0, 5, 9, 0.46);
+  --theme-accent: #62dced;
+  --theme-map-filter: grayscale(0.8) invert(0.88) hue-rotate(150deg) brightness(0.7) contrast(1.2);
+}
+
+html[data-theme='radar'] {
+  color-scheme: dark;
+  --theme-background:
+    radial-gradient(circle at 78% 18%, transparent 0 5.5rem, rgba(135, 255, 176, 0.07) 5.55rem 5.65rem, transparent 5.7rem 9rem, rgba(135, 255, 176, 0.045) 9.05rem 9.15rem, transparent 9.2rem),
+    linear-gradient(rgba(125, 241, 164, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 241, 164, 0.035) 1px, transparent 1px),
+    radial-gradient(90% 80% at 80% 0%, rgba(22, 121, 72, 0.25) 0%, transparent 60%),
+    linear-gradient(145deg, #112820 0%, #081913 48%, #050e0b 100%);
+  --theme-text: #e8fff0;
+  --theme-muted: rgba(209, 255, 224, 0.72);
+  --theme-faint: rgba(181, 240, 201, 0.48);
+  --theme-surface: rgba(114, 240, 157, 0.055);
+  --theme-surface-hover: rgba(114, 240, 157, 0.11);
+  --theme-surface-selected: rgba(114, 240, 157, 0.16);
+  --theme-border: rgba(126, 245, 166, 0.16);
+  --theme-border-strong: rgba(143, 255, 181, 0.4);
+  --theme-sidebar: rgba(2, 14, 10, 0.62);
+  --theme-accent: #88f7ad;
+  --theme-map-filter: grayscale(0.85) sepia(0.25) hue-rotate(84deg) saturate(1.65) brightness(0.62) contrast(1.28);
+}
+
+html[data-theme]:not([data-theme='apple']) body {
+  background: var(--theme-background);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--theme-text);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/95'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/90'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/85'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/80'] {
+  color: var(--theme-text);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/75'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/70'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/60'] {
+  color: var(--theme-muted);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/55'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/50'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='text-white/40'] {
+  color: var(--theme-faint);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='bg-white/[0.04]'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='bg-white/[0.06]'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='bg-white/[0.07]'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='bg-white/[0.08]'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='bg-white/[0.1]'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='bg-white/10'] {
+  background-color: var(--theme-surface);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='bg-white/20'] {
+  background-color: var(--theme-surface-selected);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='border-white/5'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='border-white/10'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='border-white/15'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='divide-white/5'] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--theme-border);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='border-white/20'],
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='border-white/30'] {
+  border-color: var(--theme-border-strong);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app aside {
+  background-color: var(--theme-sidebar);
+  border-color: var(--theme-border);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='hover:bg-white/[0.12]']:hover,
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='hover:bg-white/[0.14]']:hover,
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='hover:bg-white/10']:hover,
+html[data-theme]:not([data-theme='apple']) .weather-app [class~='hover:bg-white/15']:hover {
+  background-color: var(--theme-surface-hover);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app input,
+html[data-theme]:not([data-theme='apple']) .weather-app select {
+  border-color: var(--theme-border-strong);
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+html[data-theme]:not([data-theme='apple']) .weather-app input::placeholder {
+  color: var(--theme-faint);
+}
+
+html[data-theme]:not([data-theme='apple']) .theme-selector {
+  border-color: var(--theme-border-strong);
+  background: var(--theme-sidebar);
+  color: var(--theme-muted);
+}
+
+html[data-theme]:not([data-theme='apple']) .theme-selector__select {
+  background: var(--theme-surface-selected);
+  color: var(--theme-text);
+}
+
+html[data-theme]:not([data-theme='apple']) .leaflet-tile-pane {
+  filter: var(--theme-map-filter);
+}
+
+html[data-theme='station'] .weather-app [class~='rounded-2xl'] {
+  border-radius: 0.35rem;
+}
+
+html[data-theme='station'] .weather-app [class~='rounded-full'] {
+  border-radius: 0.25rem;
+}
+
+html[data-theme='station'] .weather-app {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html[data-theme='sunrise'] .weather-app {
+  font-family: ui-rounded, 'Avenir Next', Avenir, system-ui, sans-serif;
+}
+
+html[data-theme='noir'] .weather-app [class~='rounded-2xl'] {
+  border-radius: 0.65rem;
+}
+
+html[data-theme='noir'] .weather-app [class~='text-amber-300'] {
+  color: var(--theme-accent);
+}
+
+html[data-theme='radar'] .weather-app {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.01em;
+}
+
+html[data-theme='radar'] .weather-app [class~='rounded-2xl'] {
+  border-radius: 0.2rem;
+  box-shadow: inset 0 1px 0 rgba(135, 255, 176, 0.035);
+}
+
+html[data-theme='radar'] .weather-app [class~='rounded-full'] {
+  border-radius: 0.2rem;
+}
+
+html[data-theme='radar'] .weather-app [class~='text-amber-300'],
+html[data-theme='radar'] .weather-app svg {
+  color: var(--theme-accent);
+}
+
+html[data-theme='radar'] .theme-selector {
+  box-shadow: 0 0 24px rgba(91, 241, 142, 0.1);
+}
+
+html[data-theme='radar'] .weather-map-pin {
+  border-color: #dfffea;
+  border-radius: 50% 50% 50% 0;
+  background: #3bcf71;
+  box-shadow: 0 0 0 4px rgba(85, 255, 145, 0.12), 0 0 18px rgba(85, 255, 145, 0.48);
+}
+
+html[data-theme='radar'] .weather-map-pin--selected {
+  background: #8bffb3;
+  box-shadow: 0 0 0 6px rgba(85, 255, 145, 0.2), 0 0 24px rgba(85, 255, 145, 0.65);
+}
+
+html[data-theme='radar'] .leaflet-tooltip.weather-map-label {
+  border-color: rgba(139, 255, 179, 0.42);
+  border-radius: 0.2rem;
+  background: rgba(5, 23, 15, 0.94);
+  box-shadow: 0 0 18px rgba(63, 222, 116, 0.16);
+  color: #e8fff0;
+}
+
+html[data-theme='radar'] .leaflet-tooltip.weather-map-label::before {
+  border-top-color: rgba(5, 23, 15, 0.94);
+}
+
+html[data-theme='radar'] .leaflet-tooltip.weather-map-label--selected {
+  background: rgba(20, 103, 53, 0.96);
+}
+
+html[data-theme='radar'] .leaflet-tooltip.weather-map-label--selected::before {
+  border-top-color: rgba(20, 103, 53, 0.96);
+}
+
 button,
-input {
+input,
+select {
   @apply transition;
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   @apply outline-none ring-2 ring-white/40 ring-offset-0;
 }
 
@@ -40,4 +320,106 @@ input:focus-visible {
 
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.weather-map-card .leaflet-container {
+  cursor: grab;
+}
+
+.leaflet-container {
+  background: #d8e1e8;
+  font-family: inherit;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.72) contrast(0.92) brightness(0.94) hue-rotate(165deg);
+}
+
+.weather-map-pin-shell {
+  background: transparent;
+  border: 0;
+}
+
+.weather-map-pin {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  border-radius: 50% 50% 50% 0;
+  background: #4f7fc9;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
+  transform: rotate(-45deg);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.weather-map-pin > span {
+  position: absolute;
+  inset: 7px;
+  border-radius: 9999px;
+  background: white;
+}
+
+.weather-map-pin--selected {
+  background: #2563eb;
+  box-shadow:
+    0 0 0 5px rgba(59, 130, 246, 0.24),
+    0 5px 15px rgba(15, 23, 42, 0.42);
+  transform: rotate(-45deg) scale(1.12);
+}
+
+.leaflet-tooltip.weather-map-label {
+  display: flex;
+  max-width: 11rem;
+  align-items: baseline;
+  gap: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.7rem;
+  background: rgba(30, 41, 59, 0.88);
+  padding: 0.4rem 0.55rem;
+  color: white;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(14px);
+}
+
+.leaflet-tooltip.weather-map-label::before {
+  border-top-color: rgba(30, 41, 59, 0.88);
+}
+
+.leaflet-tooltip.weather-map-label--selected {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(37, 99, 235, 0.92);
+}
+
+.leaflet-tooltip.weather-map-label--selected::before {
+  border-top-color: rgba(37, 99, 235, 0.92);
+}
+
+.weather-map-label__temp {
+  flex: none;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.weather-map-label__condition,
+.weather-map-label__area {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.66rem;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weather-map-label__area {
+  max-width: 6rem;
+  padding-left: 0.35rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.leaflet-control-zoom a {
+  color: #334155;
 }
