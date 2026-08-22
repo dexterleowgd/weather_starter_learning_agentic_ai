@@ -2,8 +2,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import request from 'supertest';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { WeatherSnapshot } from '../weather.js';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { WeatherProviderError, type WeatherSnapshot } from '../weather.js';
 
 const weather: WeatherSnapshot = {
   condition: 'Cloudy',
@@ -31,6 +31,8 @@ const weather: WeatherSnapshot = {
 describe('locations API', () => {
   let tempDir: string;
   let app: Awaited<ReturnType<typeof import('../server.js').createApp>>;
+  const getCurrentWeather =
+    vi.fn<(latitude: number, longitude: number) => Promise<WeatherSnapshot>>();
 
   beforeAll(async () => {
     tempDir = await mkdtemp(join(tmpdir(), 'weather-starter-test-'));
@@ -41,18 +43,25 @@ describe('locations API', () => {
     app = await createApp({
       serveFrontend: false,
       enableRequestLogging: false,
-      weatherClient: {
-        async getCurrentWeather() {
-          return weather;
-        },
-      },
+      weatherClient: { getCurrentWeather },
     });
+  });
+
+  beforeEach(async () => {
+    const { resetStore } = await import('../db.js');
+    await resetStore();
+    getCurrentWeather.mockReset();
+    getCurrentWeather.mockResolvedValue(weather);
   });
 
   afterAll(async () => {
     const { closeDatabase } = await import('../db.js');
     closeDatabase();
     await rm(tempDir, { recursive: true, force: true });
+  });
+
+  it('lists no locations when the store is empty', async () => {
+    await request(app).get('/api/locations').expect(200, { locations: [] });
   });
 
   it('refreshes weather when a location is created', async () => {
@@ -85,6 +94,7 @@ describe('locations API', () => {
         ],
       },
     });
+    expect(getCurrentWeather).toHaveBeenCalledWith(1.35, 103.85);
 
     const listResponse = await request(app).get('/api/locations').expect(200);
     expect(listResponse.body.locations).toHaveLength(1);
@@ -107,6 +117,101 @@ describe('locations API', () => {
     });
   });
 
+  it.each([
+    [{}, 'latitude and longitude are required'],
+    [
+      { latitude: 1, longitude: 103.85 },
+      'Coordinates must be within Singapore (lat 1.1-1.5, lon 103.6-104.1)',
+    ],
+    [
+      { latitude: 1.35, longitude: 104.2 },
+      'Coordinates must be within Singapore (lat 1.1-1.5, lon 103.6-104.1)',
+    ],
+  ])('rejects invalid create payload %#', async (payload, detail) => {
+    await request(app).post('/api/locations').send(payload).expect(422, { detail });
+    expect(getCurrentWeather).not.toHaveBeenCalled();
+  });
+
+  it('rejects a duplicate location', async () => {
+    const payload = { latitude: 1.35, longitude: 103.85 };
+
+    await request(app).post('/api/locations').send(payload).expect(201);
+    await request(app).post('/api/locations').send(payload).expect(409, {
+      detail: 'Location already exists',
+    });
+
+    expect(getCurrentWeather).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps a newly created location when its initial weather refresh fails', async () => {
+    getCurrentWeather.mockRejectedValueOnce(new WeatherProviderError('provider unavailable'));
+
+    const response = await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.35, longitude: 103.85 })
+      .expect(201);
+
+    expect(response.body).toMatchObject({
+      latitude: 1.35,
+      longitude: 103.85,
+      weather: {
+        condition: 'Not refreshed',
+        source: 'not-refreshed',
+      },
+    });
+  });
+
+  it('gets a saved location by id', async () => {
+    const created = await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.35, longitude: 103.85 })
+      .expect(201);
+
+    const response = await request(app).get(`/api/locations/${created.body.id}`).expect(200);
+    expect(response.body).toEqual(created.body);
+  });
+
+  it('returns 404 when getting a location that does not exist', async () => {
+    await request(app).get('/api/locations/999999').expect(404, {
+      detail: 'Location not found',
+    });
+  });
+
+  it('refreshes weather for a saved location', async () => {
+    const created = await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.35, longitude: 103.85 })
+      .expect(201);
+    getCurrentWeather.mockClear();
+
+    const response = await request(app)
+      .post(`/api/locations/${created.body.id}/refresh`)
+      .expect(200);
+
+    expect(response.body.weather).toEqual(weather);
+    expect(getCurrentWeather).toHaveBeenCalledOnce();
+    expect(getCurrentWeather).toHaveBeenCalledWith(1.35, 103.85);
+  });
+
+  it('returns 502 when a manual weather refresh fails', async () => {
+    const created = await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.35, longitude: 103.85 })
+      .expect(201);
+    getCurrentWeather.mockRejectedValueOnce(new WeatherProviderError('provider unavailable'));
+
+    await request(app).post(`/api/locations/${created.body.id}/refresh`).expect(502, {
+      detail: 'provider unavailable',
+    });
+  });
+
+  it('returns 404 without calling weather when refreshing a missing location', async () => {
+    await request(app).post('/api/locations/999999/refresh').expect(404, {
+      detail: 'Location not found',
+    });
+    expect(getCurrentWeather).not.toHaveBeenCalled();
+  });
+
   it('deletes a saved location', async () => {
     const created = await request(app)
       .post('/api/locations')
@@ -127,4 +232,13 @@ describe('locations API', () => {
       detail: 'Location not found',
     });
   });
+
+  it.each(['0', '-1', 'not-an-id'])(
+    'returns 404 when deleting invalid location id %s',
+    async (id) => {
+      await request(app).delete(`/api/locations/${id}`).expect(404, {
+        detail: 'Location not found',
+      });
+    },
+  );
 });
